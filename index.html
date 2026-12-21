@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midjourney Reference Guide</title>
+<meta name="description" content="Chris Fiteni's Midjourney Reference Guide: SREF codes, artists, genres and styles, photographic techniques and Crashtest editions, ready to copy into Midjourney.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efeff1,#121214);--sheet:light-dark(#fff,#1c1c20);--soft:light-dark(#f3f4f7,#25262b);--ink:light-dark(#1a1b1f,#eceef2);--mute:light-dark(#8a8d96,#8d909a);--line:light-dark(#e3e5ea,#2a2c31);--shadow:light-dark(rgba(30,35,60,.10),rgba(0,0,0,.45))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.6 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.cap{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- MRG-NAV -->
+<style>
+.mrg-nav{border-bottom:1px solid var(--line);background:var(--bg)}
+.mrg-nav .in{max-width:1240px;margin:0 auto;padding:0 20px;min-height:56px;display:flex;align-items:center;gap:24px}
+.mrg-nav .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.mrg-nav .brand i{height:22px;padding:0 6px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 11px/1 Inter,sans-serif;font-style:normal;letter-spacing:0}
+.mrg-nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:22px}
+.mrg-nav li{flex:none}
+.mrg-nav ul a{display:flex;align-items:center;min-height:56px;color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.mrg-nav ul a:hover{color:var(--ink)}
+.mrg-nav ul a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:860px){.mrg-nav .in{flex-wrap:wrap;gap:0;padding:0}.mrg-nav .brand{padding:14px 20px 4px}.mrg-nav ul{flex-basis:100%;margin:0;padding:0 20px;gap:20px;overflow-x:auto;scrollbar-width:none}.mrg-nav ul::-webkit-scrollbar{display:none}.mrg-nav ul a{min-height:44px}}
+</style>
+<nav class="mrg-nav cap" aria-label="Midjourney Reference Guide"><div class="in"><a class="brand" href="https://mrg-home.vercel.app/" aria-current="page"><i aria-hidden="true">MRG</i>Midjourney Reference Guide</a><ul><li><a href="https://mrg-srefs.vercel.app/">SREFs</a></li><li><a href="https://mrg-artists.vercel.app/">Artists</a></li><li><a href="https://mrg-styles.vercel.app/">Genres &amp; Styles</a></li><li><a href="https://mrg-photo.vercel.app/">Photographic</a></li><li><a href="https://mrg-crashtest.vercel.app/">Crashtest</a></li></ul></div></nav>
+<script>{const u=document.querySelector('.mrg-nav ul'),a=u&&u.querySelector('[aria-current]');if(a&&u.scrollWidth>u.clientWidth)u.scrollLeft=a.offsetLeft-(u.clientWidth-a.offsetWidth)/2}</script>
+<!-- /MRG-NAV -->
+
+<style>
+.hero{text-align:center;padding:64px 20px 36px;max-width:760px;margin:0 auto}
+.hero h1{text-wrap:balance;font-weight:500;font-size:clamp(36px,6vw,60px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.hero p{color:var(--mute);font-size:17px;margin:18px auto 0;max-width:560px}
+.tot{display:flex;justify-content:center;gap:36px;margin-top:26px;color:var(--mute)}
+.tot b{display:block;color:var(--ink);font-weight:500;font-size:22px;letter-spacing:-.01em;text-transform:none}
+@media(max-width:600px){.hero{padding:40px 20px 24px}.tot{gap:22px}.tot b{font-size:19px}}
+</style>
+<section class="hero">
+  <h1>Midjourney Reference Guide</h1>
+  <p>Style codes, artists, genres, photographic techniques and Crashtest experiments from every edition, ready to copy straight into Midjourney.</p>
+  <div class="tot cap"><span><b id="tRefs">6,885</b>references</span><span><b id="tEds">194</b>editions</span><span><b>5</b>libraries</span></div>
+</section>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+.libs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.lib{grid-column:span 2;background:var(--sheet);border-radius:22px;padding:10px 10px 14px;box-shadow:0 10px 30px -18px var(--shadow);display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.lib:nth-child(-n+2){grid-column:span 3}
+.lib:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px var(--shadow)}
+.stage{position:relative;height:300px;border-radius:14px;background:var(--soft);overflow:hidden}
+.lib:nth-child(-n+2) .stage{height:340px}
+.stage img{position:absolute;left:50%;top:50%;height:78%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:8px;background:var(--line);box-shadow:0 14px 30px -12px rgba(0,0,0,.35);transition:transform .35s}
+.stage img:nth-child(1){transform:translate(-50%,-50%) translateX(-46%) rotate(-7deg) scale(.88);z-index:1}
+.stage img:nth-child(2){transform:translate(-50%,-50%) translateX(46%) rotate(7deg) scale(.88);z-index:1}
+.stage img:nth-child(3){transform:translate(-50%,-50%);z-index:2}
+.lib:hover .stage img:nth-child(1){transform:translate(-50%,-50%) translateX(-56%) rotate(-10deg) scale(.88)}
+.lib:hover .stage img:nth-child(2){transform:translate(-50%,-50%) translateX(56%) rotate(10deg) scale(.88)}
+.lib:hover .stage img:nth-child(3){transform:translate(-50%,-50%) scale(1.03)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 6px 0}
+.hd h2{margin:0;font-weight:500;font-size:20px;letter-spacing:-.01em}
+.hd span{color:var(--mute)}
+.ds{color:var(--mute);margin:4px 6px 0;font-size:14px;flex:1}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:12px;margin:14px 0 10px;padding:7px 0;text-align:center}
+.st>*+*{border-left:1px solid var(--line)}
+.st b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.st span{color:var(--mute);font-size:12px}
+.go{min-height:44px;border-radius:12px;background:var(--ink);color:var(--sheet);font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+.go svg{width:16px;height:16px;transition:transform .2s}
+.lib:hover .go svg{transform:translateX(3px)}
+@media(max-width:980px){.libs{grid-template-columns:repeat(2,minmax(0,1fr))}.lib,.lib:nth-child(-n+2){grid-column:span 1}.lib:first-child{grid-column:span 2}}
+@media(max-width:620px){main{padding:0 12px 60px}.libs{grid-template-columns:1fr;gap:14px}.lib,.lib:first-child{grid-column:auto}.stage,.lib:nth-child(-n+2) .stage{height:260px}}
+footer{text-align:center;color:var(--mute);padding:0 20px 48px}
+</style>
+<main><div class="libs" id="libs"></div></main>
+<footer class="cap">Midjourney Reference Guide · Chris Fiteni</footer>
+
+<script>
+{
+const ROM=v=>{let n=0,p=0;for(const c of [...v].reverse()){const x={I:1,V:5,X:10,L:50,C:100,D:500,M:1000}[c];if(!x)return NaN;n+=x<p?-x:x;p=Math.max(p,x)}return n};
+// n/e/v/covers are fallbacks shown until each library's live data.json arrives
+const LIBS=[
+ {key:'srefs',name:'SREFs',noun:'Styles',url:'https://mrg-srefs.vercel.app/',desc:'Style reference codes from every edition. Filter by colour, photo or illustration and model version, then copy the --sref in one click.',n:3059,e:62,x:['V6.1–V8.2','Model'],covers:['LXII','LXI','LX']},
+ {key:'artists',name:'Artists',noun:'Artists',url:'https://mrg-artists.vercel.app/',desc:'Artist names to drop into prompts, from illustrators and painters to concert poster, pulp and street artists.',n:746,e:17,x:['11','Categories'],covers:['POSTER-I','PHOTO-III','PHOTO-II']},
+ {key:'styles',name:'Genres & Styles',noun:'Styles',url:'https://mrg-styles.vercel.app/',desc:'Fashion genres, textures, punk, horror, mythology, animation, architecture and cinema looks, each with its prompt.',n:481,e:11,x:['9','Categories'],covers:['HORR-I','MYTH-I','ANIM-II']},
+ {key:'photo',name:'Photographic',noun:'References',url:'https://mrg-photo.vercel.app/',desc:'Shooting locations, poses, lighting, camera shots, composition, film stock and colour grading for photographic prompts.',n:499,e:16,x:['12','Categories'],covers:['EMO-I','GLITCH-I','BLUR-I']},
+ {key:'crashtest',name:'Crashtest',noun:'Images',url:'https://mrg-crashtest.vercel.app/',desc:'Every Crashtest issue and special. Copy any image\'s address to use it as an image prompt or style reference.',n:2100,e:88,x:['45','Specials'],covers:['CT-XLIII','CT-XLII','CT-XLI']},
+];
+const fmt=n=>n.toLocaleString('en-AU');
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const $=i=>document.getElementById(i);
+const vrange=vs=>{vs=[...new Set(vs.filter(Boolean))].sort((a,b)=>parseFloat(a.slice(1))-parseFloat(b.slice(1)));return !vs.length?'':vs.length>1?`${vs[0]}–${vs[vs.length-1]}`:vs[0]};
+
+function card(L){
+  // newest cover sits in front (last in the stack)
+  return `<a class="lib" id="lib-${L.key}" href="${L.url}">
+    <div class="stage">${L.covers.slice(0,3).reverse().map(c=>`<img src="${L.url}covers/${c}.webp" alt="" loading="eager">`).join('')}</div>
+    <div class="hd"><h2>${esc(L.name)}</h2><span class="cap">${L.e} editions</span></div>
+    <p class="ds">${esc(L.desc)}</p>
+    <div class="st"><div><b>${fmt(L.n)}</b><span>${L.noun}</span></div><div><b>${L.e}</b><span>Editions</span></div><div><b>${esc(L.x[0])}</b><span>${L.x[1]}</span></div></div>
+    <span class="go cap">Open ${esc(L.name)} ${arrow}</span>
+  </a>`;
+}
+function totals(){$('tRefs').textContent=fmt(LIBS.reduce((a,L)=>a+L.n,0));$('tEds').textContent=fmt(LIBS.reduce((a,L)=>a+L.e,0))}
+$('libs').innerHTML=LIBS.map(card).join('');totals();
+
+// Live counts and newest covers from each library's data.json
+LIBS.forEach(L=>fetch(L.url+'data.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const items=d.items||[],eds=Array.isArray(d.editions)?d.editions:null;
+  L.n=items.length;
+  if(L.key==='srefs'){
+    const ids=[...new Set(items.map(i=>i[6]))].sort((a,b)=>ROM(b)-ROM(a));
+    L.e=ids.length;L.covers=ids.slice(0,3);L.x=[vrange(items.map(i=>i[7]))||L.x[0],'Model'];
+  }else if(L.key==='crashtest'){
+    const ids=eds.map(e=>e.id),num=ids.filter(i=>!/-SP-/.test(i)).sort((a,b)=>ROM(b.slice(3))-ROM(a.slice(3)));
+    L.e=ids.length;L.covers=(num.length>=3?num:ids.slice().reverse()).slice(0,3);L.x=[String(ids.length-num.length),'Specials'];
+  }else if(eds){
+    L.e=eds.length;L.covers=eds.slice(-3).reverse().map(e=>e.id);L.x=[String(new Set(eds.map(e=>e.label.replace(/\s*Vol\.\s*[IVXLC]+$/,''))).size),'Categories'];
+  }
+  const el=$('lib-'+L.key);if(el){el.outerHTML=card(L);totals()}
+}).catch(()=>{}));
+}
+</script>
+</body>
+</html>

@@ -23,7 +23,7 @@ CSS = """.mrg-nav{border-bottom:1px solid var(--line);background:var(--bg)}
 .mrg-nav ul a{display:flex;align-items:center;min-height:56px;color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .mrg-nav ul a:hover{color:var(--ink)}
 .mrg-nav ul a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
-@media(max-width:860px){.mrg-nav .in{flex-wrap:wrap;gap:0;padding:0}.mrg-nav .brand{padding:14px 20px 4px}.mrg-nav ul{flex-basis:100%;margin:0;padding:0 20px;gap:20px;overflow-x:auto;scrollbar-width:none}.mrg-nav ul::-webkit-scrollbar{display:none}.mrg-nav ul a{min-height:44px}}"""
+@media(max-width:860px){.mrg-nav .in{flex-wrap:wrap;gap:0;padding:0}.mrg-nav .brand{padding:14px 20px 4px}.mrg-nav ul{flex-basis:100%;margin:0;padding:2px 20px 6px;flex-wrap:wrap;column-gap:18px;row-gap:0}.mrg-nav ul a{min-height:40px;margin-bottom:0}}"""
 
 
 JS = """<script>{const u=document.querySelector('.mrg-nav ul'),a=u&&u.querySelector('[aria-current]');if(a&&u.scrollWidth>u.clientWidth)u.scrollLeft=a.offsetLeft-(u.clientWidth-a.offsetWidth)/2}</script>"""

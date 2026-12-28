@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- MRG-ICON --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#efeff1"><!-- /MRG-ICON -->
+<title>Prompt library</title>
+<meta name="description" content="Titled Midjourney subject prompts, grouped by series and theme, ready to search, favourite and copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efeff1,#121214);--sheet:light-dark(#fff,#1c1c20);--soft:light-dark(#f3f4f7,#25262b);--ink:light-dark(#1a1b1f,#eceef2);--mute:light-dark(#8a8d96,#8d909a);--line:light-dark(#e3e5ea,#2a2c31);--shadow:light-dark(rgba(30,35,60,.10),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.6 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.cap{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.covmode #theme,.covmode #swShuf{display:none}
+</style>
+</head>
+<body>
+<!-- MRG-NAV -->
+<style>
+.mrg-nav{position:relative;z-index:10;border-bottom:1px solid var(--line);background:var(--bg)}
+.mrg-nav .in{max-width:1240px;margin:0 auto;padding:0 20px;min-height:56px;display:flex;align-items:center;gap:24px}
+.mrg-nav .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.mrg-nav .brand i{height:22px;padding:0 6px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 11px/1 Inter,sans-serif;font-style:normal;letter-spacing:0}
+.mrg-nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:22px}
+.mrg-nav li{flex:none}
+.mrg-nav ul a{display:flex;align-items:center;min-height:56px;color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.mrg-nav ul a:hover{color:var(--ink)}
+.mrg-nav ul a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.mrg-nav .burger{display:none}
+@media(max-width:940px){
+.mrg-nav .in{gap:12px}
+.mrg-nav .brand{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mrg-nav .burger{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-10px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.mrg-nav .burger:hover{background:var(--line)}}
+.mrg-nav .burger svg{width:22px;height:22px}
+.mrg-nav .burger line{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
+.mrg-nav.open .burger .l1{transform:translateY(5px) rotate(45deg)}
+.mrg-nav.open .burger .l2{opacity:0}
+.mrg-nav.open .burger .l3{transform:translateY(-5px) rotate(-45deg)}
+.mrg-nav ul{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:6px 20px 14px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(0,0,0,.3)}
+.mrg-nav.open ul{display:flex}
+.mrg-nav ul li+li{border-top:1px solid var(--line)}
+.mrg-nav ul a{min-height:52px;margin:0;border:0;font-size:14px}
+.mrg-nav ul a[aria-current]{border:0;font-weight:500}
+.mrg-nav ul a[aria-current]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);margin-left:10px}
+}
+</style>
+<nav class="mrg-nav cap" aria-label="Midjourney Reference Guide"><div class="in"><a class="brand" href="https://mrg-home.vercel.app/"><i aria-hidden="true">MRG</i>Midjourney Reference Guide</a><button class="burger" type="button" aria-expanded="false" aria-controls="mrg-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></svg></button><ul id="mrg-menu"><li><a href="https://mrg-srefs.vercel.app/">SREFs</a></li><li><a href="https://mrg-artists.vercel.app/">Artists</a></li><li><a href="https://mrg-styles.vercel.app/">Genres &amp; Styles</a></li><li><a href="https://mrg-photo.vercel.app/">Photographic</a></li><li><a href="https://mrg-crashtest.vercel.app/">Crashtest</a></li><li><a href="https://mrg-home.vercel.app/prompts/" aria-current="page">Prompts</a></li></ul></div></nav>
+<script>{const n=document.querySelector('.mrg-nav'),b=n&&n.querySelector('.burger');if(b){const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});matchMedia('(min-width:941px)').addEventListener('change',()=>set(false))}}</script>
+<!-- /MRG-NAV -->
+
+<style>
+header{text-align:center;padding:44px 20px 10px}
+h1{font-weight:500;font-size:clamp(32px,5vw,44px);line-height:1.05;letter-spacing:-.01em;margin:0}
+.sub{color:var(--mute);margin:12px 0 0}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:14px;color:var(--mute)}
+.stats b{color:var(--ink);font-weight:500}
+</style>
+<header>
+  <h1>Prompt library</h1>
+  <p class="sub" id="sub">Subject prompts for Midjourney</p>
+  <div class="stats cap"><span><b id="nAll">0</b> prompts</span><span><b id="nFav">0</b> favourites</span></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px)}
+.bar{padding:10px 20px}
+.bi{max-width:1240px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;background:var(--sheet);border-radius:20px;box-shadow:0 6px 24px -14px var(--shadow)}
+.tabs{display:flex;gap:4px}
+.tabs button{min-height:44px;padding:0 8px;color:var(--mute);border-bottom:1px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.fld{min-height:40px;border:0;border-radius:10px;background:var(--soft);font-size:14px;font-weight:400;padding:0 12px;color:var(--ink)}
+select.fld{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8d96' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center}
+#q{flex:0 1 150px;width:150px}
+.shuf{display:flex;align-items:center;gap:7px;cursor:pointer}.shuf svg{width:16px;height:16px}.shuf:hover{background:var(--line)}.shuf:active svg{transform:rotate(180deg);transition:transform .2s}
+#q::placeholder{color:var(--mute)}
+@media(max-width:700px){.fld{font-size:16px}}
+@media(max-width:700px){.bar{position:static}}
+@media(max-width:600px){#q{flex:1 1 100%}.bi select.fld{flex:1 1 40%}}
+.sw{display:flex;align-items:center;gap:7px;padding:0 2px;min-height:44px;font-size:14px;font-weight:400;white-space:nowrap}
+.sw i{position:relative;width:38px;height:22px;border-radius:999px;background:var(--line);transition:background .2s;flex:none}
+.sw i::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-checked=true] i{background:var(--ink)}
+.sw[aria-checked=true] i::after{transform:translateX(16px);background:var(--sheet)}
+.tabs svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.ghost svg{width:15px;height:15px;margin-right:6px;vertical-align:-2px}
+.ghost{min-height:40px;padding:0 14px;white-space:nowrap;border:0;background:var(--ink);color:var(--sheet);border-radius:10px;font-size:14px;font-weight:500}
+.ghost:disabled{opacity:.3;cursor:default}
+</style>
+<div class="bar"><div class="bi">
+  <button class="sw" id="swCov" role="switch" aria-checked="true"><i></i>Series</button>
+  <button class="sw" id="swFav" role="switch" aria-checked="false"><i></i>Favourites</button>
+  <input id="q" class="fld" type="search" placeholder="Search prompts" aria-label="Search prompts">
+  <select id="vol" class="fld" aria-label="Series"></select>
+  <select id="theme" class="fld" aria-label="Theme" hidden></select>
+  <button class="fld shuf" id="swShuf" title="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button>
+  <button class="sw" id="swTit" role="switch" aria-checked="true" title="Start each copied prompt with its title"><i></i>Copy title</button>
+  <button class="ghost" id="copyFavs" disabled title="Copy all favourite prompts" aria-label="Copy all favourite prompts"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Copy</button>
+</div></div>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:8px 20px 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--sheet);border-radius:18px;padding:18px 18px 10px;box-shadow:0 10px 30px -18px var(--shadow);display:flex;flex-direction:column}
+.card h2{margin:0;font-weight:500;font-size:18px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.card p{margin:8px 0 14px;font-size:15px;line-height:1.55;font-weight:400}
+.ft{margin-top:auto;display:flex;align-items:center;gap:2px}
+.ft small{flex:1;color:var(--mute);font-size:13px;line-height:1.35}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mute);flex:none}
+.ib:last-child{margin-right:-10px}
+.ib:hover{color:var(--ink);background:var(--soft)}
+.ib svg{width:20px;height:20px}
+.ib.ok{color:#2e9d5b}
+.fav[aria-pressed=true]{color:var(--ink)}
+.fav[aria-pressed=true] svg path{fill:currentColor}
+.tile{text-align:left;width:100%;padding:20px 20px 16px;min-height:236px;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px var(--shadow)}
+.tile h2{font-size:24px;letter-spacing:-.02em}
+.tile ul{list-style:none;margin:12px 0 18px;padding:0;color:var(--mute);font-size:14px;line-height:1.6}
+.tile .n{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
+.tile .n b{color:var(--ink);font-weight:500}
+.lead{grid-column:1/-1;background:var(--ink);color:var(--sheet);padding:20px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.lead div{flex:1 1 300px}
+.lead h2{font-size:24px;letter-spacing:-.02em}
+.lead p{margin:4px 0 0;font-size:14px;color:color-mix(in srgb,var(--sheet) 72%,transparent)}
+.go{min-height:44px;padding:0 18px;border-radius:10px;background:var(--sheet);color:var(--ink);font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.go svg{width:17px;height:17px}
+.go:hover{opacity:.88}
+.lead .sw i{background:color-mix(in srgb,var(--sheet) 30%,transparent)}
+.lead .sw[aria-checked=true] i{background:#2e9d5b}
+.lead .sw[aria-checked=true] i::after{background:#fff}
+@media(max-width:600px){main{padding:6px 12px 60px}.grid{gap:12px}.tile{min-height:0}}
+.empty{text-align:center;color:var(--mute);padding:60px 20px}
+</style>
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden></p>
+  <div id="more" aria-hidden="true"></div>
+</main>
+
+<style>
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:30;background:var(--ink);color:var(--bg);font-weight:500;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+if(!location.pathname.endsWith('/')&&!/\.\w+$/.test(location.pathname))history.replaceState(null,'',location.pathname+'/'+location.search+location.hash);
+const PAGE=90;
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(DATA=>{
+const S={};DATA.series.forEach(s=>S[s.id]=s);
+const D=DATA.items.map(([n,ser,t,title,text])=>({n,ser,t,title,text,uid:ser+'-'+n,hay:(title+' '+text+' '+S[ser].label+' '+S[ser].themes[t]).toLowerCase()}));
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='mrg-prompts-favs';
+let limit=0,rank=null,favs=new Set(),fav=false,vol='all',theme='all',q='',shown=[],covers=true,withTitle=true,withStyle=false;
+try{favs=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+try{withTitle=localStorage.getItem('mrg-prompts-title')!=='0'}catch(e){}
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const copyI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// Some series (keepTitle) need the name in front to say who the subject is
+const txt=d=>(withTitle||S[d.ser].keepTitle?d.title+': ':'')+d.text+(withStyle&&S[d.ser].style?' '+S[d.ser].style:'');
+const many=l=>l.map(txt).join('\n\n');
+const plural=n=>n+' prompt'+(n===1?'':'s');
+
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1400)}
+async function copy(str,msg){
+  try{await navigator.clipboard.writeText(str)}catch(e){
+    const a=document.createElement('textarea');a.value=str;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();
+    if(!ok){toast('Copy blocked. Select the text by hand.');return false}
+  }
+  toast(msg);return true;
+}
+const swOn=(id,on)=>$(id).setAttribute('aria-checked',on);
+const counts=()=>{$('nFav').textContent=favs.size;$('copyFavs').disabled=!favs.size};
+
+function lead(){
+  if(vol==='all')return'';
+  const s=S[vol];
+  return `<div class="card lead"><div><h2>${esc(s.label)}</h2><p>${plural(s.count)} in ${s.themes.length} themes${s.keepTitle?'. Copies always include the name, because the prompt relies on it.':''}</p></div>${s.style?`<button class="sw" id="swSty" role="switch" aria-checked="${withStyle}" title="${esc(s.style)}"><i></i>Add style line</button>`:''}<button class="go" id="cpShown"${shown.length?'':' disabled'}>${copyI}Copy ${plural(shown.length)}</button></div>`;
+}
+const card=d=>`<article class="card"><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p><div class="ft"><small>${vol==='all'?esc(S[d.ser].label)+'<br>':''}${esc(S[d.ser].themes[d.t])}</small><button class="ib fav" data-u="${d.uid}" aria-pressed="${favs.has(d.uid)}" aria-label="Favourite ${esc(d.title)}" title="Favourite">${heart}</button><button class="ib cp" data-u="${d.uid}" aria-label="Copy ${esc(d.title)}" title="Copy prompt">${copyI}</button></div></article>`;
+function render(){
+  document.body.classList.toggle('covmode',covers);swOn('swCov',covers);swOn('swFav',fav);
+  $('vol').value=vol;$('theme').hidden=vol==='all'||covers;
+  counts();
+  if(covers){
+    shown=[];limit=0;$('empty').hidden=true;
+    $('grid').innerHTML=DATA.series.map(s=>`<button class="card tile" data-vol="${s.id}"><h2>${esc(s.label)}</h2><ul>${s.themes.slice(0,4).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><span class="n"><b>${plural(s.count)}</b><span>${s.themes.length} themes</span></span></button>`).join('');return;
+  }
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  shown=D.filter(d=>(!fav||favs.has(d.uid))&&(vol==='all'||d.ser===vol)&&(theme==='all'||d.t===+theme)&&words.every(w=>d.hay.includes(w)));
+  if(rank)shown.sort((a,b)=>rank[a.uid]-rank[b.uid]);
+  limit=PAGE;$('grid').innerHTML=lead()+shown.slice(0,limit).map(card).join('');
+  const e=$('empty');e.hidden=shown.length>0;
+  e.textContent=fav&&!favs.size?'No favourites yet. Tap the heart on any prompt to keep it here.':'No prompts match. Try another word, series or theme.';
+}
+function more(){if(limit>=shown.length)return;const add=shown.slice(limit,limit+PAGE).map(card).join('');limit+=PAGE;$('grid').insertAdjacentHTML('beforeend',add)}
+new IntersectionObserver(es=>{if(es[0].isIntersecting)more()},{rootMargin:'800px'}).observe($('more'));
+const setVol=v=>{vol=v;theme='all';withStyle=false;$('theme').innerHTML=v==='all'?'':'<option value="all">All themes</option>'+S[v].themes.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('')};
+
+$('grid').addEventListener('click',async e=>{
+  const t=e.target.closest('.tile');if(t){covers=false;setVol(t.dataset.vol);render();scrollTo({top:0});$('swCov').focus({preventScroll:true});return}
+  if(e.target.closest('#cpShown'))return copy(many(shown),'Copied '+plural(shown.length));
+  if(e.target.closest('#swSty')){withStyle=!withStyle;swOn('swSty',withStyle);return}
+  const c=e.target.closest('.cp');if(c){const d=D.find(x=>x.uid===c.dataset.u);if(await copy(txt(d),'Copied '+d.title)){c.classList.add('ok');c.innerHTML=tick;setTimeout(()=>{c.classList.remove('ok');c.innerHTML=copyI},1300)}return}
+  const f=e.target.closest('.fav');if(f){const u=f.dataset.u;favs.has(u)?favs.delete(u):favs.add(u);store(KEY,JSON.stringify([...favs]));if(fav)render();else{f.setAttribute('aria-pressed',favs.has(u));counts()}}
+});
+$('swCov').onclick=()=>{covers=!covers;if(covers){fav=false;q=$('q').value='';rank=null}setVol('all');render();scrollTo({top:0})};
+$('swFav').onclick=()=>{fav=!fav;if(fav)covers=false;render()};
+$('swTit').onclick=()=>{withTitle=!withTitle;swOn('swTit',withTitle);store('mrg-prompts-title',withTitle?'1':'0')};
+$('q').addEventListener('input',e=>{q=e.target.value.trim();if(q)covers=false;render()});
+$('vol').innerHTML='<option value="all">All series</option>'+DATA.series.map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');
+$('vol').addEventListener('change',e=>{setVol(e.target.value);covers=false;render()});
+$('theme').addEventListener('change',e=>{theme=e.target.value;render()});
+$('swShuf').onclick=()=>{const a=D.map(d=>d.uid);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}rank={};a.forEach((u,i)=>rank[u]=i);render();scrollTo({top:0});toast('Shuffled')};
+$('copyFavs').onclick=()=>{const l=D.filter(d=>favs.has(d.uid));copy(many(l),'Copied '+plural(l.length))};
+$('nAll').textContent=D.length;$('sub').textContent=`Subject prompts for Midjourney · ${DATA.series.length} series`;
+swOn('swTit',withTitle);setVol('all');render();
+}).catch(e=>{const m=document.getElementById('empty');m.hidden=false;m.textContent='Could not load the prompts ('+e.message+'). Refresh the page to try again.'});
+}
+</script>
+</body>
+</html>

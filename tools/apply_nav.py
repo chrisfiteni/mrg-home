@@ -1,6 +1,6 @@
 """Insert the shared Midjourney Reference Guide nav bar into each library's index.html.
 
-Run from /home/claude:  python3 shared/apply_nav.py
+Run from the folder that holds all six repos:  python3 mrg-home/tools/apply_nav.py
 Idempotent: replaces any earlier copy between the MRG-NAV markers.
 """
 import re, sys, pathlib
@@ -12,6 +12,7 @@ SITES = [
     ('mrg-styles', 'Genres &amp; Styles', 'https://mrg-styles.vercel.app/'),
     ('mrg-photo', 'Photographic', 'https://mrg-photo.vercel.app/'),
     ('mrg-crashtest', 'Crashtest', 'https://mrg-crashtest.vercel.app/'),
+    ('mrg-home/prompts', 'Prompts', 'https://mrg-home.vercel.app/prompts/'),  # a folder in mrg-home
 ]
 
 CSS = """.mrg-nav{position:relative;z-index:10;border-bottom:1px solid var(--line);background:var(--bg)}
@@ -24,7 +25,7 @@ CSS = """.mrg-nav{position:relative;z-index:10;border-bottom:1px solid var(--lin
 .mrg-nav ul a:hover{color:var(--ink)}
 .mrg-nav ul a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
 .mrg-nav .burger{display:none}
-@media(max-width:860px){
+@media(max-width:940px){
 .mrg-nav .in{gap:12px}
 .mrg-nav .brand{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .mrg-nav .burger{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-10px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -43,7 +44,7 @@ CSS = """.mrg-nav{position:relative;z-index:10;border-bottom:1px solid var(--lin
 }"""
 
 
-JS = """<script>{const n=document.querySelector('.mrg-nav'),b=n&&n.querySelector('.burger');if(b){const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});matchMedia('(min-width:861px)').addEventListener('change',()=>set(false))}}</script>"""
+JS = """<script>{const n=document.querySelector('.mrg-nav'),b=n&&n.querySelector('.burger');if(b){const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});matchMedia('(min-width:941px)').addEventListener('change',()=>set(false))}}</script>"""
 
 
 def nav_html(current):

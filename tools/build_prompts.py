@@ -8,7 +8,7 @@ A new series heading needs an id in IDS below.
 import html, json, pathlib, re, sys
 
 IDS = {
-    'Moon Patrol mix': 'moon', 'Hot women': 'women', 'Hot women and cars': 'cars',
+    'Moon Patrol mix': 'moon', 'Bombshells': 'women', 'Bombshells & Horsepower': 'cars',
     'She-devils': 'devils', 'Surf women': 'surf', 'Rollergirls': 'roller',
     'Paul Rentler-inspired': 'rentler', 'Jim Madison-inspired': 'madison',
     'Garbage Pail Kids-style': 'gpk',

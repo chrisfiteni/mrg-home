@@ -83,7 +83,8 @@ select.fld{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:poi
 #q::placeholder{color:var(--mute)}
 @media(max-width:700px){.fld{font-size:16px}}
 @media(max-width:700px){.bar{position:static}}
-@media(max-width:600px){#q{flex:1 1 100%}.bi select.fld{flex:1 1 40%}}
+#theme{max-width:190px}
+@media(max-width:600px){#theme{max-width:none}#q{flex:1 1 100%}.bi select.fld{flex:1 1 40%}}
 .sw{display:flex;align-items:center;gap:7px;padding:0 2px;min-height:44px;font-size:14px;font-weight:400;white-space:nowrap}
 .sw i{position:relative;width:38px;height:22px;border-radius:999px;background:var(--line);transition:background .2s;flex:none}
 .sw i::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
@@ -101,7 +102,7 @@ select.fld{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:poi
   <select id="vol" class="fld" aria-label="Series"></select>
   <select id="theme" class="fld" aria-label="Theme" hidden></select>
   <button class="fld shuf" id="swShuf" title="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button>
-  <button class="sw" id="swTit" role="switch" aria-checked="true" title="Start each copied prompt with its title"><i></i>Copy title</button>
+  <button class="sw" id="swTit" role="switch" aria-checked="true" title="Start each prompt with its title when you copy a whole series or your favourites"><i></i>Bulk titles</button>
   <button class="ghost" id="copyFavs" disabled title="Copy all favourite prompts" aria-label="Copy all favourite prompts"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Copy</button>
 </div></div>
 
@@ -111,13 +112,20 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 80px}
 .card{background:var(--sheet);border-radius:18px;padding:18px 18px 10px;box-shadow:0 10px 30px -18px var(--shadow);display:flex;flex-direction:column}
 .card h2{margin:0;font-weight:500;font-size:18px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
 .card p{margin:8px 0 14px;font-size:15px;line-height:1.55;font-weight:400}
-.ft{margin-top:auto;display:flex;align-items:center;gap:2px}
-.ft small{flex:1;color:var(--mute);font-size:13px;line-height:1.35}
+.hd{display:flex;align-items:flex-start;gap:8px}
+.hd h2{flex:1}
+.hd .ib{margin:-10px -10px -8px 0}
+.ft{margin-top:auto}
+.ft small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-bottom:10px}
+.cps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 -8px}
+.cp{min-height:44px;border-radius:10px;background:var(--soft);font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:7px}
+.cp:hover{background:var(--line)}
+.cp svg{width:16px;height:16px}
+.cp.main{background:var(--ink);color:var(--sheet)}
+.cp.main:hover{opacity:.88}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mute);flex:none}
-.ib:last-child{margin-right:-10px}
 .ib:hover{color:var(--ink);background:var(--soft)}
 .ib svg{width:20px;height:20px}
-.ib.ok{color:#2e9d5b}
 .fav[aria-pressed=true]{color:var(--ink)}
 .fav[aria-pressed=true] svg path{fill:currentColor}
 .tile{text-align:left;width:100%;padding:20px 20px 16px;min-height:236px;transition:transform .25s,box-shadow .25s}
@@ -168,9 +176,9 @@ const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 const copyI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-// Some series (keepTitle) need the name in front to say who the subject is
-const txt=d=>(withTitle||S[d.ser].keepTitle?d.title+': ':'')+d.text+(withStyle&&S[d.ser].style?' '+S[d.ser].style:'');
-const many=l=>l.map(txt).join('\n\n');
+const prompt=d=>d.text+(withStyle&&S[d.ser].style?' '+S[d.ser].style:'');
+// Bulk copies: some series (keepTitle) always need the name in front to say who the subject is
+const many=l=>l.map(d=>(withTitle||S[d.ser].keepTitle?d.title+': ':'')+prompt(d)).join('\n\n');
 const plural=n=>n+' prompt'+(n===1?'':'s');
 
 let tt;
@@ -189,9 +197,9 @@ const counts=()=>{$('nFav').textContent=favs.size;$('copyFavs').disabled=!favs.s
 function lead(){
   if(vol==='all')return'';
   const s=S[vol];
-  return `<div class="card lead"><div><h2>${esc(s.label)}</h2><p>${plural(s.count)} in ${s.themes.length} themes${s.keepTitle?'. Copies always include the name, because the prompt relies on it.':''}</p></div>${s.style?`<button class="sw" id="swSty" role="switch" aria-checked="${withStyle}" title="${esc(s.style)}"><i></i>Add style line</button>`:''}<button class="go" id="cpShown"${shown.length?'':' disabled'}>${copyI}Copy ${plural(shown.length)}</button></div>`;
+  return `<div class="card lead"><div><h2>${esc(s.label)}</h2><p>${plural(s.count)} in ${s.themes.length} themes${s.keepTitle?'. These rely on the name, so paste the title along with the prompt.':''}</p></div>${s.style?`<button class="sw" id="swSty" role="switch" aria-checked="${withStyle}" title="${esc(s.style)}"><i></i>Add style line</button>`:''}<button class="go" id="cpShown"${shown.length?'':' disabled'}>${copyI}Copy ${plural(shown.length)}</button></div>`;
 }
-const card=d=>`<article class="card"><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p><div class="ft"><small>${vol==='all'?esc(S[d.ser].label)+'<br>':''}${esc(S[d.ser].themes[d.t])}</small><button class="ib fav" data-u="${d.uid}" aria-pressed="${favs.has(d.uid)}" aria-label="Favourite ${esc(d.title)}" title="Favourite">${heart}</button><button class="ib cp" data-u="${d.uid}" aria-label="Copy ${esc(d.title)}" title="Copy prompt">${copyI}</button></div></article>`;
+const card=d=>`<article class="card"><div class="hd"><h2>${esc(d.title)}</h2><button class="ib fav" data-u="${d.uid}" aria-pressed="${favs.has(d.uid)}" aria-label="Favourite ${esc(d.title)}" title="Favourite">${heart}</button></div><p>${esc(d.text)}</p><div class="ft"><small>${vol==='all'?esc(S[d.ser].label)+' · ':''}${esc(S[d.ser].themes[d.t])}</small><div class="cps"><button class="cp" data-c="title" data-u="${d.uid}" aria-label="Copy title: ${esc(d.title)}" title="Copy title">${copyI}Title</button><button class="cp main" data-c="prompt" data-u="${d.uid}" aria-label="Copy prompt: ${esc(d.title)}" title="Copy prompt">${copyI}Prompt</button></div></div></article>`;
 function render(){
   document.body.classList.toggle('covmode',covers);swOn('swCov',covers);swOn('swFav',fav);
   $('vol').value=vol;$('theme').hidden=vol==='all'||covers;
@@ -215,7 +223,7 @@ $('grid').addEventListener('click',async e=>{
   const t=e.target.closest('.tile');if(t){covers=false;setVol(t.dataset.vol);render();scrollTo({top:0});$('swCov').focus({preventScroll:true});return}
   if(e.target.closest('#cpShown'))return copy(many(shown),'Copied '+plural(shown.length));
   if(e.target.closest('#swSty')){withStyle=!withStyle;swOn('swSty',withStyle);return}
-  const c=e.target.closest('.cp');if(c){const d=D.find(x=>x.uid===c.dataset.u);if(await copy(txt(d),'Copied '+d.title)){c.classList.add('ok');c.innerHTML=tick;setTimeout(()=>{c.classList.remove('ok');c.innerHTML=copyI},1300)}return}
+  const c=e.target.closest('.cp');if(c){const d=D.find(x=>x.uid===c.dataset.u),t=c.dataset.c==='title';if(await copy(t?d.title:prompt(d),t?'Title copied':'Prompt copied')){const l=t?'Title':'Prompt';c.innerHTML=tick+'Copied';clearTimeout(c._t);c._t=setTimeout(()=>{c.innerHTML=copyI+l},1300)}return}
   const f=e.target.closest('.fav');if(f){const u=f.dataset.u;favs.has(u)?favs.delete(u):favs.add(u);store(KEY,JSON.stringify([...favs]));if(fav)render();else{f.setAttribute('aria-pressed',favs.has(u));counts()}}
 });
 $('swCov').onclick=()=>{covers=!covers;if(covers){fav=false;q=$('q').value='';rank=null}setVol('all');render();scrollTo({top:0})};

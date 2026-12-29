@@ -153,8 +153,12 @@ article .cp.main{background:var(--c);color:var(--on)}
 article .cp.main:hover{opacity:1;background:color-mix(in srgb,var(--c) 86%,var(--on))}
 article .ib{color:color-mix(in srgb,var(--ink) 65%,transparent)}
 article .ib:hover{background:color-mix(in srgb,var(--c) 30%,transparent)}
-@media(min-width:680px){.covmode .grid{grid-template-columns:1fr 1fr}}
-@media(min-width:1080px){.covmode .grid{grid-template-columns:repeat(5,1fr)}}
+/* Series tiles: two or four a row, and a short last row stretches to fill the width */
+@media(min-width:680px) and (max-width:1079px){.covmode .grid{grid-template-columns:1fr 1fr}.tile:nth-child(odd):last-child{grid-column:1/-1}}
+@media(min-width:1080px){.covmode .grid{grid-template-columns:repeat(12,1fr)}.tile{grid-column:span 3}
+.tile:nth-child(4n+1):nth-last-child(3),.tile:nth-child(4n+1):nth-last-child(3)~.tile{grid-column:span 4}
+.tile:nth-child(4n+1):nth-last-child(2),.tile:nth-child(4n+1):nth-last-child(2)~.tile{grid-column:span 6}
+.tile:nth-child(4n+1):last-child{grid-column:1/-1}}
 .ic{fill:none;stroke:var(--on);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic .f{fill:#fff6e4}
 .ic .p{fill:var(--c)}
@@ -196,7 +200,7 @@ const D=DATA.items.map(([n,ser,t,title,text])=>({n,ser,t,title,text,uid:ser+'-'+
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // One colour per series, all light enough for dark text. A new series without one falls back to cream.
-const COL={moon:'#f4763b',women:'#f0808a',cars:'#e8a92f',devils:'#e2584c',surf:'#5b96c8',roller:'#f5a881',rentler:'#e6d3a8',madison:'#6aa65c',gpk:'#5fae98',capes:'#b48cc4'};
+const COL={moon:'#f4763b',women:'#f0808a',cars:'#e8a92f',devils:'#e2584c',surf:'#5b96c8',roller:'#f5a881',rentler:'#e6d3a8',madison:'#6aa65c',gpk:'#5fae98',capes:'#b48cc4',creature:'#b9c04d'};
 // One icon per series on a 64px grid. f = cream, p = series colour, k = ink, d = cream without outline
 const ICON={
 moon:'<path d="M50 47A23 23 0 1 1 21 15a18 18 0 0 0 29 32z" class="f"/><path d="M31 40l-3 8 8-3M45 35l5 8-9 5z" class="k"/><path d="M32 41l9-1 5-5c8-7 13-18 13-30-12 1-22 7-28 15-3 5-4 11 1 21z" class="f"/><circle cx="46" cy="19" r="4.5" class="p"/>',
@@ -208,7 +212,8 @@ roller:'<path d="M17 7h19v17c0 3 3 5 7 6 7 1 11 4 11 11H14c0-6 3-10 3-16z" class
 rentler:'<path d="M32 17 22 5M32 17 43 6"/><rect x="7" y="17" width="50" height="35" rx="6" class="f"/><path d="M13 35c5-9 23-9 28 0-5 9-23 9-28 0z" class="p"/><circle cx="27" cy="35" r="4.5" class="k"/><circle cx="50" cy="28" r="2" class="k"/><circle cx="50" cy="36" r="2" class="k"/><path d="M17 52l-3 6M47 52l3 6"/>',
 madison:'<path d="M10 34c0-15 8-24 22-24s22 9 22 24c0 14-8 22-22 22S10 48 10 34z" class="f"/><path d="M13 21 8 11l11 4M51 21l5-10-11 4" class="k"/><circle cx="22" cy="27" r="8" class="p"/><circle cx="43" cy="26" r="6.5" class="p"/><circle cx="24" cy="28" r="2.5" class="k"/><circle cx="42" cy="27" r="2" class="k"/><path d="M17 41h30c0 6-6 10-15 10s-15-4-15-10z" class="k"/><path d="M20 42.3h7l-3.5 6zM37 42.3h7l-3.5 6z" class="d"/>',
 gpk:'<path d="M14 24h36l-4 33H18z" class="f"/><path d="M8 17l46-6 1 6-46 6z" class="k"/><path d="M25 14l-1-5 12-2 1 5"/><circle cx="26" cy="33" r="4.5" class="p"/><circle cx="38" cy="33" r="4.5" class="p"/><circle cx="27" cy="34" r="1.5" class="k"/><circle cx="37" cy="34" r="1.5" class="k"/><path d="M32 47.5v4c0 3.5 5.5 3.5 5.5 0V46z" class="p"/><path d="M23 44c4 5 14 5 18 0"/>',
-capes:'<path d="M20 38C10 42 5 50 4 60h56c-1-10-6-18-16-22z" class="p"/><path d="M16 60c0-10 5-18 16-18s16 8 16 18z" class="f"/><path d="M17 18C17 9 23 4 32 4s15 5 15 14v8c0 10-7 17-15 17S17 36 17 26z" class="f"/><path d="M14 18c7 1 12 1 18 3 6-2 11-2 18-3 0 8-3 13-9 13-4 0-6-2-9-4-3 2-5 4-9 4-6 0-9-5-9-13z" class="k"/><path d="M20.5 23.5l7 2c-2 3-6 2-7-2zM43.5 23.5l-7 2c2 3 6 2 7-2z" class="d"/><path d="M28 36h8"/><path d="M34 46l-6 7h4l-2 6 7-8h-4z" class="k"/>'
+capes:'<path d="M20 38C10 42 5 50 4 60h56c-1-10-6-18-16-22z" class="p"/><path d="M16 60c0-10 5-18 16-18s16 8 16 18z" class="f"/><path d="M17 18C17 9 23 4 32 4s15 5 15 14v8c0 10-7 17-15 17S17 36 17 26z" class="f"/><path d="M14 18c7 1 12 1 18 3 6-2 11-2 18-3 0 8-3 13-9 13-4 0-6-2-9-4-3 2-5 4-9 4-6 0-9-5-9-13z" class="k"/><path d="M20.5 23.5l7 2c-2 3-6 2-7-2zM43.5 23.5l-7 2c2 3 6 2 7-2z" class="d"/><path d="M28 36h8"/><path d="M34 46l-6 7h4l-2 6 7-8h-4z" class="k"/>',
+creature:'<path d="M14 36C6 40 3 47 5 53c1 4 7 4 7 0 0-3 1-5 4-7M50 36c8 4 11 11 9 17-1 4-7 4-7 0 0-3-1-5-4-7" class="p"/><path d="M12 28C12 14 20 6 32 6s20 8 20 22c0 7-2 12-4 16 1 6 0 12-3 14-3 1-5-1-5-4l-1-5c-1 3-2 6-2 8 0 4-10 4-10 0 0-2-1-5-2-8l-1 5c0 3-2 5-5 4-3-2-4-8-3-14-2-4-4-9-4-16z" class="f"/><circle cx="32" cy="23" r="10" class="p"/><circle cx="32" cy="23" r="4.5" class="k"/><path d="M23 38c6 4 12 4 18 0-1 6-17 6-18 0z" class="k"/><path d="M22 8l-4-5M42 8l4-5"/>'
 };
 const icon=id=>ICON[id]?`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true">${ICON[id]}</svg>`:'';
 const tint=id=>`style="--c:${COL[id]||'#e6d3a8'}"`;

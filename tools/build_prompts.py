@@ -11,7 +11,7 @@ IDS = {
     'Moon Patrol mix': 'moon', 'Bombshells': 'women', 'Bombshells & Horsepower': 'cars',
     'She-devils': 'devils', 'Surf women': 'surf', 'Rollergirls': 'roller',
     'Paul Rentler-inspired': 'rentler', 'Jim Madison-inspired': 'madison',
-    'Garbage Pail Kids-style': 'gpk', 'Capes & Masks': 'capes',
+    'Garbage Pail Kids-style': 'gpk', 'Capes & Masks': 'capes', 'Creature Feature': 'creature',
 }
 KEEP_TITLE = {'gpk'}  # these prompts only make sense with the name in front
 

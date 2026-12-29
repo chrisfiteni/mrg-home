@@ -116,7 +116,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 80px}
 .hd h2{flex:1}
 .hd .ib{margin:-10px -10px -8px 0}
 .ft{margin-top:auto}
-.ft small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-bottom:10px}
+.ft small{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px;line-height:1.35;margin-bottom:10px}
 .cps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 -8px}
 .cp{min-height:44px;border-radius:10px;background:var(--soft);font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:7px}
 .cp:hover{background:var(--line)}
@@ -135,7 +135,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 80px}
 .tile .n{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 .tile .n b{color:var(--ink);font-weight:500}
 .lead{grid-column:1/-1;background:var(--ink);color:var(--sheet);padding:20px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 20px}
-.lead div{flex:1 1 300px}
+.lead div{flex:1 1 240px}
 .lead h2{font-size:24px;letter-spacing:-.02em}
 .lead p{margin:4px 0 0;font-size:14px;color:color-mix(in srgb,var(--sheet) 72%,transparent)}
 .go{min-height:44px;padding:0 18px;border-radius:10px;background:var(--sheet);color:var(--ink);font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -155,6 +155,16 @@ article .cp.main:hover{opacity:1;background:color-mix(in srgb,var(--c) 86%,var(-
 article .ib{color:color-mix(in srgb,var(--ink) 65%,transparent)}
 article .ib:hover{background:color-mix(in srgb,var(--c) 30%,transparent)}
 .covmode .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.ic{fill:none;stroke:var(--on);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic .f{fill:#fff6e4}
+.ic .p{fill:var(--c)}
+.ic .k{fill:var(--on)}
+.ic .d{fill:#fff6e4;stroke:none}
+.tile .ic{width:84px;height:84px;margin:-4px 0 14px -2px;transition:transform .25s}
+.tile:hover .ic{transform:rotate(-5deg) scale(1.06)}
+.lead .ic{width:64px;height:64px}
+.ft .ic{box-sizing:border-box;width:34px;height:34px;padding:4px;border-radius:9px;background:var(--c)}
+@media(prefers-reduced-motion:reduce){.tile:hover .ic{transform:none}}
 .tile,.lead{background:var(--c);color:var(--on)}
 .tile ul,.tile .n,.tile .n b,.lead p{color:var(--on)}
 .tile ul{font-weight:400}
@@ -187,6 +197,19 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // One colour per series, all light enough for dark text. A new series without one falls back to cream.
 const COL={moon:'#f4763b',women:'#f0808a',cars:'#e8a92f',devils:'#e2584c',surf:'#5b96c8',roller:'#f5a881',rentler:'#e6d3a8',madison:'#6aa65c',gpk:'#5fae98'};
+// One icon per series on a 64px grid. f = cream, p = series colour, k = ink, d = cream without outline
+const ICON={
+moon:'<path d="M50 47A23 23 0 1 1 21 15a18 18 0 0 0 29 32z" class="f"/><path d="M31 40l-3 8 8-3M45 35l5 8-9 5z" class="k"/><path d="M32 41l9-1 5-5c8-7 13-18 13-30-12 1-22 7-28 15-3 5-4 11 1 21z" class="f"/><circle cx="46" cy="19" r="4.5" class="p"/>',
+women:'<path d="M4 20c8 1 15 3 20 4 5 1.5 11 1.5 16 0 5-1 12-3 20-4-1 6-3 9-5 11-1 9-7 14-14 13-6-1-8-7-8-13h-2c0 6-2 12-8 13C16 45 10 40 9 31c-2-2-4-5-5-11z" class="f"/><path d="M14 29c3-1.5 9-1.5 12 1 0 5-2 8-5 8-4 0-7-4-7-9zM50 29c-3-1.5-9-1.5-12 1 0 5 2 8 5 8 4 0 7-4 7-9z" class="k"/>',
+cars:'<path d="M29 30l-6-13" /><path d="M42 31c0-5 1-9 5-9 3 0 4 4 4 9z" class="p"/><path d="M36 30l-4-6"/><path d="M3 43v-6c0-4 4-6 9-7l13-1h23l13-8-2 12c1 2 2 5 2 10z" class="f"/><path d="M27 36h16M3 39h6"/><circle cx="16" cy="43" r="7.5" class="k"/><circle cx="16" cy="43" r="2.6" class="d"/><circle cx="48" cy="43" r="7.5" class="k"/><circle cx="48" cy="43" r="2.6" class="d"/>',
+devils:'<path d="M32 55C20 46 11 38 11 28c0-8 6-12 11-12 5 0 8 3 10 7 2-4 5-7 10-7 5 0 11 4 11 12 0 10-9 18-21 27z" class="f"/><path d="M14 20C8 17 6 11 8 5c3 5 7 8 13 11M50 20c6-3 8-9 6-15-3 5-7 8-13 11" class="k"/><path d="M38 50c7 6 15 5 18-1M52 50l5-5 2 7z"/>',
+surf:'<path d="M4 53V41C6 22 19 10 35 10c12 0 20 7 21 16-5-5-12-6-17-2-6 5-4 15 4 19 5 3 11 3 17 1v9z" class="f"/><path d="M12 45c1-13 9-23 21-26M21 46c0-9 4-16 10-20"/><path d="M4 53h56"/><circle cx="53" cy="12" r="2" class="k"/><circle cx="59" cy="18" r="1.5" class="k"/>',
+roller:'<path d="M17 7h19v17c0 3 3 5 7 6 7 1 11 4 11 11H14c0-6 3-10 3-16z" class="f"/><path d="M17 14h19M29 20h7M30 26h8"/><path d="M12 41h44v4H12z" class="k"/><circle cx="21" cy="51" r="6" class="p"/><circle cx="46" cy="51" r="6" class="p"/><circle cx="21" cy="51" r="1.5" class="k"/><circle cx="46" cy="51" r="1.5" class="k"/>',
+rentler:'<path d="M32 17 22 5M32 17 43 6"/><rect x="7" y="17" width="50" height="35" rx="6" class="f"/><path d="M13 35c5-9 23-9 28 0-5 9-23 9-28 0z" class="p"/><circle cx="27" cy="35" r="4.5" class="k"/><circle cx="50" cy="28" r="2" class="k"/><circle cx="50" cy="36" r="2" class="k"/><path d="M17 52l-3 6M47 52l3 6"/>',
+madison:'<path d="M10 34c0-15 8-24 22-24s22 9 22 24c0 14-8 22-22 22S10 48 10 34z" class="f"/><path d="M13 21 8 11l11 4M51 21l5-10-11 4" class="k"/><circle cx="22" cy="27" r="8" class="p"/><circle cx="43" cy="26" r="6.5" class="p"/><circle cx="24" cy="28" r="2.5" class="k"/><circle cx="42" cy="27" r="2" class="k"/><path d="M17 41h30c0 6-6 10-15 10s-15-4-15-10z" class="k"/><path d="M20 42.3h7l-3.5 6zM37 42.3h7l-3.5 6z" class="d"/>',
+gpk:'<path d="M14 24h36l-4 33H18z" class="f"/><path d="M8 17l46-6 1 6-46 6z" class="k"/><path d="M25 14l-1-5 12-2 1 5"/><circle cx="26" cy="33" r="4.5" class="p"/><circle cx="38" cy="33" r="4.5" class="p"/><circle cx="27" cy="34" r="1.5" class="k"/><circle cx="37" cy="34" r="1.5" class="k"/><path d="M32 47.5v4c0 3.5 5.5 3.5 5.5 0V46z" class="p"/><path d="M23 44c4 5 14 5 18 0"/>'
+};
+const icon=id=>ICON[id]?`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true">${ICON[id]}</svg>`:'';
 const tint=id=>`style="--c:${COL[id]||'#e6d3a8'}"`;
 const KEY='mrg-prompts-favs';
 let limit=0,rank=null,favs=new Set(),fav=false,vol='all',theme='all',q='',shown=[],covers=true,withTitle=true,withStyle=false;
@@ -217,16 +240,16 @@ const counts=()=>{$('nFav').textContent=favs.size;$('copyFavs').disabled=!favs.s
 function lead(){
   if(vol==='all')return'';
   const s=S[vol];
-  return `<div class="card lead" ${tint(vol)}><div><h2>${esc(s.label)}</h2><p>${plural(s.count)} in ${s.themes.length} themes${s.keepTitle?'. These rely on the name, so paste the title along with the prompt.':''}</p></div>${s.style?`<button class="sw" id="swSty" role="switch" aria-checked="${withStyle}" title="${esc(s.style)}"><i></i>Add style line</button>`:''}<button class="go" id="cpShown"${shown.length?'':' disabled'}>${copyI}Copy ${plural(shown.length)}</button></div>`;
+  return `<div class="card lead" ${tint(vol)}>${icon(vol)}<div><h2>${esc(s.label)}</h2><p>${plural(s.count)} in ${s.themes.length} themes${s.keepTitle?'. These rely on the name, so paste the title along with the prompt.':''}</p></div>${s.style?`<button class="sw" id="swSty" role="switch" aria-checked="${withStyle}" title="${esc(s.style)}"><i></i>Add style line</button>`:''}<button class="go" id="cpShown"${shown.length?'':' disabled'}>${copyI}Copy ${plural(shown.length)}</button></div>`;
 }
-const card=d=>`<article class="card" ${tint(d.ser)}><div class="hd"><h2>${esc(d.title)}</h2><button class="ib fav" data-u="${d.uid}" aria-pressed="${favs.has(d.uid)}" aria-label="Favourite ${esc(d.title)}" title="Favourite">${heart}</button></div><p>${esc(d.text)}</p><div class="ft"><small>${vol==='all'?esc(S[d.ser].label)+' · ':''}${esc(S[d.ser].themes[d.t])}</small><div class="cps"><button class="cp" data-c="title" data-u="${d.uid}" aria-label="Copy title: ${esc(d.title)}" title="Copy title">${copyI}Title</button><button class="cp main" data-c="prompt" data-u="${d.uid}" aria-label="Copy prompt: ${esc(d.title)}" title="Copy prompt">${copyI}Prompt</button></div></div></article>`;
+const card=d=>`<article class="card" ${tint(d.ser)}><div class="hd"><h2>${esc(d.title)}</h2><button class="ib fav" data-u="${d.uid}" aria-pressed="${favs.has(d.uid)}" aria-label="Favourite ${esc(d.title)}" title="Favourite">${heart}</button></div><p>${esc(d.text)}</p><div class="ft"><small>${vol==='all'?icon(d.ser):''}<span>${vol==='all'?esc(S[d.ser].label)+' · ':''}${esc(S[d.ser].themes[d.t])}</span></small><div class="cps"><button class="cp" data-c="title" data-u="${d.uid}" aria-label="Copy title: ${esc(d.title)}" title="Copy title">${copyI}Title</button><button class="cp main" data-c="prompt" data-u="${d.uid}" aria-label="Copy prompt: ${esc(d.title)}" title="Copy prompt">${copyI}Prompt</button></div></div></article>`;
 function render(){
   document.body.classList.toggle('covmode',covers);swOn('swCov',covers);swOn('swFav',fav);
   $('vol').value=vol;$('theme').hidden=vol==='all'||covers;
   counts();
   if(covers){
     shown=[];limit=0;$('empty').hidden=true;
-    $('grid').innerHTML=DATA.series.map(s=>`<button class="card tile" ${tint(s.id)} data-vol="${s.id}"><h2>${esc(s.label)}</h2><ul>${s.themes.slice(0,4).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><span class="n"><b>${plural(s.count)}</b><span>${s.themes.length} themes</span></span></button>`).join('');return;
+    $('grid').innerHTML=DATA.series.map(s=>`<button class="card tile" ${tint(s.id)} data-vol="${s.id}">${icon(s.id)}<h2>${esc(s.label)}</h2><ul>${s.themes.slice(0,4).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><span class="n"><b>${plural(s.count)}</b><span>${s.themes.length} themes</span></span></button>`).join('');return;
   }
   const words=q.toLowerCase().split(/\s+/).filter(Boolean);
   shown=D.filter(d=>(!fav||favs.has(d.uid))&&(vol==='all'||d.ser===vol)&&(theme==='all'||d.t===+theme)&&words.every(w=>d.hay.includes(w)));
